@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ============================================================= -->
+<!--  SEO — edit the URL below once you know your final address    -->
+<!--  (e.g. https://mariopezzella.github.io/ or a custom domain).  -->
+<!-- ============================================================= -->
+<title>Mario Pezzella — Numerical Analysis &amp; Applied Mathematics</title>
+<meta name="description" content="Mario Pezzella, Ph.D. — numerical analyst and applied mathematician working on structure-preserving numerical methods, integral and integro-differential models, and mathematics for cultural-heritage conservation. University of Naples Federico II · CNR-IAC.">
+<meta name="author" content="Mario Pezzella">
+<meta name="keywords" content="Mario Pezzella, numerical analysis, applied mathematics, structure-preserving methods, Modified Patankar, production-destruction systems, integro-differential equations, epidemic models, cultural heritage, cadmium yellow degradation, Fredholm integral equations, scientific computing, University of Naples Federico II, CNR IAC">
+<link rel="canonical" href="https://mariopezzella.github.io/">
+
+<!-- Open Graph / social sharing -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Mario Pezzella — Numerical Analysis &amp; Applied Mathematics">
+<meta property="og:description" content="Structure-preserving numerical methods, integral models, and mathematics for cultural-heritage conservation.">
+<meta property="og:url" content="https://mariopezzella.github.io/">
+<meta property="og:image" content="https://mariopezzella.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mario Pezzella — Numerical Analysis &amp; Applied Mathematics">
+<meta name="twitter:description" content="Structure-preserving numerical methods, integral models, and mathematics for cultural-heritage conservation.">
+<meta name="twitter:image" content="https://mariopezzella.github.io/og-image.jpg">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314213A'/%3E%3Cpath d='M4 22 C10 22 10 9 16 9 S22 22 28 22' fill='none' stroke='%23F4B41A' stroke-width='2.4'/%3E%3C/svg%3E">
+
+<!-- Structured data: helps Google understand who you are (Person / scholar) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Mario Pezzella",
+  "givenName": "Mario",
+  "familyName": "Pezzella",
+  "honorificSuffix": "Ph.D.",
+  "url": "https://mariopezzella.github.io/",
+  "image": "https://mariopezzella.github.io/mario-pezzella.jpg",
+  "jobTitle": ["Adjunct Professor of Numerical Analysis", "Fixed-term Researcher"],
+  "worksFor": [
+    { "@type": "CollegeOrUniversity", "name": "University of Naples Federico II" },
+    { "@type": "ResearchOrganization", "name": "National Research Council of Italy, Institute for Applied Mathematics Mauro Picone (CNR-IAC)" }
+  ],
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Naples Federico II" },
+  "knowsAbout": [
+    "Numerical Analysis", "Scientific Computing", "Structure-preserving numerical methods",
+    "Production–destruction systems", "Integro-differential equations", "Epidemic models",
+    "Mathematics for cultural heritage", "Fredholm integral equations", "Approximation theory"
+  ],
+  "email": "mailto:mario.pezzella@cnr.it",
+  "sameAs": [
+    "https://scholar.google.com/citations?user=yE9ykq4AAAAJ",
+    "https://orcid.org/0000-0002-1869-945X",
+    "https://www.scopus.com/authid/detail.uri?authorId=57224980601",
+    "https://www.webofscience.com/wos/author/record/AFO-2068-2022",
+    "https://www.researchgate.net/profile/Mario-Pezzella-2",
+    "https://github.com/MarioPezzella",
+    "https://www.instagram.com/mario.pez96/",
+    "https://linktr.ee/MarioPezzella"
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================================
+   DESIGN TOKENS
+   Palette drawn from historical pigments: Prussian blue (ink) + cadmium
+   yellow (the accent, and literally a research subject) on archival paper.
+   Type: Spectral (a literary serif, fitting a mathematician who also
+   writes poetry) + JetBrains Mono for data, dates and DOIs.
+   ===================================================================== */
+:root{
+  --ink:#14213a;          /* prussian / deep ink blue */
+  --ink-2:#33415c;        /* slate blue, secondary text */
+  --ink-3:#5d6b85;        /* muted */
+  --paper:#f4f3ec;        /* archival paper */
+  --paper-2:#ecebe1;      /* panel */
+  --line:#d8d5c8;         /* hairline */
+  --line-soft:#e4e2d6;
+  --cadmium:#e8a90c;      /* cadmium yellow — signature accent, used sparingly */
+  --cadmium-deep:#c98f00;
+  --maxw:1080px;
+  --readw:720px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Spectral",Georgia,serif;
+  font-weight:400;
+  font-size:19px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.eyebrow{
+  font-family:"JetBrains Mono",monospace;
+  font-size:12px;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--cadmium-deep);
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+/* ---------- skip link + focus ---------- */
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);
+  padding:10px 16px;z-index:100;font-family:"JetBrains Mono",monospace;font-size:13px}
+.skip:focus{left:8px;top:8px}
+a:focus-visible,button:focus-visible{outline:2.5px solid var(--cadmium-deep);outline-offset:3px;border-radius:2px}
+
+/* =====================  NAV  ===================== */
+header.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,243,236,.86);
+  backdrop-filter:saturate(140%) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:600;font-size:20px;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--cadmium-deep)}
+.nav-links{display:flex;gap:26px;flex-wrap:wrap}
+.nav-links a{
+  font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.06em;
+  text-transform:uppercase;text-decoration:none;color:var(--ink-2);
+  padding:4px 0;position:relative;
+}
+.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:2px;
+  background:var(--cadmium);transition:right .28s ease}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{right:0}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* =====================  HERO  ===================== */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-grid{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.9}
+.hero-inner{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;
+  padding:72px 28px 60px;
+  display:grid;grid-template-columns:1fr 300px;gap:52px;align-items:center}
+.hero-eyebrow{margin:0 0 20px}
+.hero h1{
+  font-weight:500;font-size:clamp(44px,7vw,84px);line-height:.98;
+  letter-spacing:-.015em;margin:0 0 20px;
+}
+.hero h1 .ph{color:var(--ink)}
+.hero .lede{font-size:clamp(19px,2.4vw,23px);color:var(--ink-2);max-width:34ch;margin:0 0 30px;font-weight:400}
+.hero .lede b{font-weight:600;color:var(--ink);background:linear-gradient(transparent 62%,rgba(232,169,12,.32) 62%)}
+.roles{display:flex;flex-wrap:wrap;gap:8px 10px;margin-bottom:8px}
+.role{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.03em;
+  border:1px solid var(--line);background:rgba(255,255,255,.35);
+  padding:7px 12px;border-radius:2px;color:var(--ink-2)}
+.role b{color:var(--ink);font-weight:500}
+
+.portrait{position:relative}
+.portrait img{width:100%;border-radius:3px;filter:grayscale(.12) contrast(1.02);
+  border:1px solid var(--line)}
+.portrait::before{content:"";position:absolute;inset:14px -14px -14px 14px;
+  border:1.5px solid var(--cadmium);border-radius:3px;z-index:-1}
+
+/* poem epigraph — the site's quiet signature */
+.epigraph{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;
+  padding:0 28px 56px}
+.epigraph blockquote{margin:0;border-left:2px solid var(--cadmium);padding-left:20px;
+  font-style:italic;color:var(--ink-2);font-size:18px;max-width:56ch}
+.epigraph cite{display:block;margin-top:8px;font-style:normal;
+  font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.04em;
+  color:var(--ink-3);text-transform:uppercase}
+
+@media(max-width:820px){
+  .hero-inner{grid-template-columns:1fr;gap:36px;padding-top:52px}
+  .portrait{max-width:260px}
+  .portrait::before{inset:10px -10px -10px 10px}
+}
+
+/* =====================  SECTIONS  ===================== */
+section{padding:74px 0;border-bottom:1px solid var(--line)}
+.sec-head{margin-bottom:40px}
+.sec-head .eyebrow{display:block;margin-bottom:12px}
+.sec-head h2{font-weight:500;font-size:clamp(28px,4vw,40px);letter-spacing:-.01em;margin:0;line-height:1.1}
+.sec-head p{color:var(--ink-2);max-width:60ch;margin:14px 0 0}
+
+.prose{max-width:var(--readw)}
+.prose p{margin:0 0 20px}
+.prose p:last-child{margin-bottom:0}
+.prose a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--cadmium);
+  transition:background .2s}
+.prose a:hover{background:rgba(232,169,12,.16)}
+
+/* research theme cards */
+.themes{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line)}
+.theme{background:var(--paper);padding:30px 28px}
+.theme .n{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--cadmium-deep);
+  letter-spacing:.1em}
+.theme h3{font-weight:600;font-size:21px;margin:10px 0 8px;line-height:1.2}
+.theme p{margin:0;color:var(--ink-2);font-size:16.5px;line-height:1.55}
+@media(max-width:720px){.themes{grid-template-columns:1fr}}
+
+/* publications */
+.pubgroup{margin-bottom:44px}
+.pubgroup:last-child{margin-bottom:0}
+.pubgroup > h3{font-weight:600;font-size:15px;font-family:"JetBrains Mono",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin:0 0 6px;
+  padding-bottom:10px;border-bottom:2px solid var(--ink);display:flex;
+  align-items:baseline;justify-content:space-between;gap:12px}
+.pubgroup > h3 .count{color:var(--ink-3);font-weight:400}
+ol.pubs{list-style:none;margin:0;padding:0;counter-reset:pub}
+ol.pubs li{counter-increment:pub;position:relative;
+  padding:18px 0 18px 46px;border-bottom:1px solid var(--line-soft)}
+ol.pubs li::before{content:"[" counter(pub) "]";position:absolute;left:0;top:20px;
+  font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--cadmium-deep)}
+ol.pubs li:last-child{border-bottom:0}
+.pt{font-weight:500;color:var(--ink);display:block;line-height:1.35}
+.pa{color:var(--ink-2);font-size:16px}
+.pa .me{color:var(--ink);font-weight:600;border-bottom:1.5px solid var(--cadmium)}
+.pv{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink-3);
+  margin-top:5px;display:block}
+.pv a{color:var(--ink-2);text-decoration:none;border-bottom:1px dotted var(--ink-3)}
+.pv a:hover{color:var(--cadmium-deep);border-bottom-color:var(--cadmium-deep)}
+.tag{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.05em;
+  text-transform:uppercase;background:var(--cadmium);color:#3a2c00;padding:2px 7px;
+  border-radius:2px;margin-left:8px;vertical-align:2px;font-weight:500}
+.tag.pre{background:var(--paper-2);color:var(--ink-2);border:1px solid var(--line)}
+
+/* timeline lists (talks / teaching / outreach) */
+ul.tl{list-style:none;margin:0;padding:0}
+ul.tl li{display:grid;grid-template-columns:150px 1fr;gap:20px;
+  padding:18px 0;border-bottom:1px solid var(--line-soft)}
+ul.tl li:last-child{border-bottom:0}
+ul.tl .when{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--ink-3);
+  padding-top:3px;letter-spacing:.01em}
+ul.tl .what b{font-weight:600;display:block;line-height:1.3;margin-bottom:3px}
+ul.tl .what span{color:var(--ink-2);font-size:16px}
+ul.tl .what a{color:var(--ink-2);text-decoration:none;border-bottom:1px dotted var(--ink-3)}
+ul.tl .what a:hover{color:var(--cadmium-deep)}
+@media(max-width:620px){
+  ul.tl li{grid-template-columns:1fr;gap:4px}
+  ul.tl .when{padding-top:0}
+}
+.more{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink-3);
+  margin-top:22px}
+.more a{color:var(--ink);border-bottom:1px solid var(--cadmium);text-decoration:none}
+
+/* two-column facts (teaching intro etc.) */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr;gap:32px}}
+
+/* elsewhere / links */
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.link-chip{display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+  border:1px solid var(--line);background:#fff;padding:12px 16px;border-radius:3px;
+  font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink);
+  transition:border-color .2s,transform .15s}
+.link-chip small{color:var(--ink-3)}
+.link-chip:hover{border-color:var(--cadmium-deep);transform:translateY(-2px)}
+.link-chip .dotm{width:7px;height:7px;border-radius:50%;background:var(--cadmium)}
+
+.cta-cv{display:inline-flex;align-items:center;gap:12px;margin-top:26px;
+  background:var(--ink);color:var(--paper);text-decoration:none;
+  padding:15px 24px;border-radius:3px;font-family:"JetBrains Mono",monospace;
+  font-size:13.5px;letter-spacing:.03em;transition:background .2s}
+.cta-cv:hover{background:#0d1830}
+.cta-cv .arrow{color:var(--cadmium)}
+
+/* footer */
+footer{padding:48px 0 60px;background:var(--paper)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;
+  font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink-3);
+  letter-spacing:.02em}
+.foot a{color:var(--ink-2);text-decoration:none}
+.foot a:hover{color:var(--cadmium-deep)}
+
+/* reveal-on-scroll (respects reduced motion below) */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .draw{stroke-dashoffset:0 !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">Mario Pezzella<span class="dot">.</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#talks">Talks</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#outreach">Outreach</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<a id="top"></a>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" style="border-bottom:none;padding:0">
+  <!-- signature: a computational mesh with a positivity-preserving solution curve -->
+  <svg class="hero-grid" viewBox="0 0 1080 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="mesh" width="34" height="34" patternUnits="userSpaceOnUse">
+        <circle cx="1.2" cy="1.2" r="1.2" fill="#14213a" opacity="0.10"/>
+      </pattern>
+    </defs>
+    <rect width="1080" height="640" fill="url(#mesh)"/>
+    <line x1="0" y1="470" x2="1080" y2="470" stroke="#14213a" stroke-opacity="0.14" stroke-width="1.5"/>
+    <path class="draw" d="M0 460 C160 460 190 250 340 250 C470 250 470 400 560 400 C660 400 660 190 820 190 C960 190 980 440 1080 440"
+      fill="none" stroke="#e8a90c" stroke-width="3" stroke-linecap="round"
+      stroke-dasharray="2600" stroke-dashoffset="2600"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow hero-eyebrow">Ph.D. · Numerical Analysis</p>
+      <h1>Mario<br>Pezzella</h1>
+      <p class="lede">I build <b>numerical methods that respect the mathematics</b> — schemes that stay positive, conserve, and keep faith with long-time dynamics.</p>
+      <div class="roles">
+        <span class="role"><b>Adjunct Professor</b> — Univ. of Naples Federico II</span>
+        <span class="role"><b>Researcher</b> — CNR-IAC “M. Picone”</span>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="mario-pezzella.jpg" alt="Portrait of Mario Pezzella" width="760" height="808">
+    </div>
+  </div>
+
+  <div class="epigraph">
+    <blockquote>
+      “D’altronde, ho capito di essere solo un uomo e nessuno può essere grande da solo.”
+      <cite>M. Pezzella, <i>L’umiltà di contare i passi</i>, 2017</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ==================== ABOUT ==================== -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">01 — About</span>
+      <h2>Where computation meets what we choose to preserve</h2>
+    </div>
+    <div class="prose reveal">
+      <p>I am a numerical analyst and applied mathematician. I hold a Ph.D. in Mathematics and Applications from the <strong>University of Naples Federico II</strong> (with <em>Doctor Europaeus</em> distinction), where I now teach as Adjunct Professor of Numerical Analysis, and I am a fixed-term researcher at the <strong>Institute for Applied Mathematics “Mauro Picone” (CNR-IAC)</strong>.</p>
+      <p>My work sits at the meeting point of <a href="#research">rigorous numerics and real applications</a>: designing structure-preserving schemes for production–destruction systems, dynamically consistent methods for integral and integro-differential epidemic models, and mathematical models that help conservators understand how paintings and porous materials change over time — part of the national PNRR project <a href="https://www.fondazionechanges.org/en" target="_blank" rel="noopener">CHANGES</a> on cultural-heritage science.</p>
+      <p>A recurring theme runs through it: a discretization should not merely converge — it should keep the qualitative truths of the model, staying positive when the world is positive and conserving what the world conserves. Much of that comes down, quite literally, to the humility of counting steps carefully.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== RESEARCH ==================== -->
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">02 — Research</span>
+      <h2>Four threads, one principle</h2>
+      <p>Numerical methods should preserve the structure of the problem they solve. Here is where that principle takes me.</p>
+    </div>
+    <div class="themes reveal">
+      <div class="theme">
+        <span class="n">i</span>
+        <h3>Structure-preserving integrators</h3>
+        <p>Positivity- and conservation-preserving schemes for production–destruction systems: Modified Patankar linear-multistep and semi-Lagrangian methods, stable positive deferred correction, and rational integrators for replicator dynamics on the simplex.</p>
+      </div>
+      <div class="theme">
+        <span class="n">ii</span>
+        <h3>Integral models for epidemics</h3>
+        <p>Dynamically consistent, long-time-behavior-preserving discretizations of age-of-infection and renewal-equation models, including heterogeneous mixing — brought together in the EPITIME computational framework.</p>
+      </div>
+      <div class="theme">
+        <span class="n">iii</span>
+        <h3>Mathematics for heritage science</h3>
+        <p>Integro-differential and PDE models for the photodegradation of cadmium-yellow pigments, absorption in porous materials, and salt crystallization — data-informed tools for the conservation of paintings and monuments.</p>
+      </div>
+      <div class="theme">
+        <span class="n">iv</span>
+        <h3>Approximation &amp; integral equations</h3>
+        <p>Rational and de la Vallée Poussin-type methods for Fredholm integral equations, quadrature, and the numerical treatment of nonlocal and fractional problems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PUBLICATIONS ==================== -->
+<section id="publications">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">03 — Publications</span>
+      <h2>Selected &amp; recent work</h2>
+      <p>Peer-reviewed journal articles and current preprints. Full metrics on <a href="https://scholar.google.com/citations?user=yE9ykq4AAAAJ" target="_blank" rel="noopener" style="color:var(--ink);border-bottom:1px solid var(--cadmium);text-decoration:none">Google&nbsp;Scholar</a>, <a href="https://orcid.org/0000-0002-1869-945X" target="_blank" rel="noopener" style="color:var(--ink);border-bottom:1px solid var(--cadmium);text-decoration:none">ORCID</a> and <a href="https://www.scopus.com/authid/detail.uri?authorId=57224980601" target="_blank" rel="noopener" style="color:var(--ink);border-bottom:1px solid var(--cadmium);text-decoration:none">Scopus</a>.</p>
+    </div>
+
+    <div class="pubgroup reveal">
+      <h3>Journal Articles <span class="count">11</span></h3>
+      <ol class="pubs">
+        <li>
+          <span class="pt">Modified Patankar Semi-Lagrangian Scheme for the Optimal Control of Production–Destruction Systems</span>
+          <span class="pa">S. Cacace, A. Oliviero, <span class="me">M. Pezzella</span></span>
+          <span class="pv">Journal of Scientific Computing · 106(2) · 2026 · <a href="https://doi.org/10.1007/s10915-025-03167-7" target="_blank" rel="noopener">doi:10.1007/s10915-025-03167-7</a></span>
+        </li>
+        <li>
+          <span class="pt">A structure-preserving rational integrator for the replicator dynamics on the probability simplex</span>
+          <span class="pa"><span class="me">M. Pezzella</span></span>
+          <span class="pv">Communications in Nonlinear Science and Numerical Simulation · 152:109425 · 2026 · <a href="https://doi.org/10.1016/j.cnsns.2025.109425" target="_blank" rel="noopener">doi:10.1016/j.cnsns.2025.109425</a></span>
+        </li>
+        <li>
+          <span class="pt">Data-informed mathematical characterization of absorption properties in artificial and natural porous materials</span>
+          <span class="pa">E. C. Braun, G. Bretti, M. Di Fazio, L. Medeghini, <span class="me">M. Pezzella</span></span>
+          <span class="pv">Applied Mathematics and Computation · 528:130132 · 2026 · <a href="https://doi.org/10.1016/j.amc.2026.130132" target="_blank" rel="noopener">doi:10.1016/j.amc.2026.130132</a></span>
+        </li>
+        <li>
+          <span class="pt">An Integro-Differential Model of Cadmium Yellow Photodegradation</span>
+          <span class="pa">M. Ceseri, R. Natalini, <span class="me">M. Pezzella</span></span>
+          <span class="pv">SIAM Journal on Applied Mathematics · 85(6):2591–2610 · 2025 · <a href="https://doi.org/10.1137/24M1709704" target="_blank" rel="noopener">doi:10.1137/24M1709704</a></span>
+        </li>
+        <li>
+          <span class="pt">High-order positivity-preserving numerical methods for a non-local photochemical model</span>
+          <span class="pa"><span class="me">M. Pezzella</span></span>
+          <span class="pv">ESAIM: Mathematical Modelling and Numerical Analysis · 59(3):1763–1790 · 2025 · <a href="https://doi.org/10.1051/m2an/2025041" target="_blank" rel="noopener">doi:10.1051/m2an/2025041</a></span>
+        </li>
+        <li>
+          <span class="pt">Modified Patankar Linear Multistep Methods for Production–Destruction Systems</span>
+          <span class="pa">G. Izzo, E. Messina, <span class="me">M. Pezzella</span>, A. Vecchio</span>
+          <span class="pv">Journal of Scientific Computing · 102(3) · 2025 · <a href="https://doi.org/10.1007/s10915-025-02804-5" target="_blank" rel="noopener">doi:10.1007/s10915-025-02804-5</a></span>
+        </li>
+        <li>
+          <span class="pt">A long-time behavior preserving numerical scheme for age-of-infection epidemic models with heterogeneous mixing</span>
+          <span class="pa">E. Messina, <span class="me">M. Pezzella</span>, A. Vecchio</span>
+          <span class="pv">Applied Numerical Mathematics · 200:344–357 · 2024 · <a href="https://doi.org/10.1016/j.apnum.2023.04.009" target="_blank" rel="noopener">doi:10.1016/j.apnum.2023.04.009</a></span>
+        </li>
+        <li>
+          <span class="pt">Nonlocal finite difference discretization of a class of renewal equation models for epidemics</span>
+          <span class="pa">E. Messina, <span class="me">M. Pezzella</span>, A. Vecchio</span>
+          <span class="pv">Mathematical Biosciences and Engineering · 20(7):11656–11675 · 2023 · <a href="https://doi.org/10.3934/mbe.2023518" target="_blank" rel="noopener">doi:10.3934/mbe.2023518</a></span>
+        </li>
+        <li>
+          <span class="pt">Asymptotic solutions of non-linear implicit Volterra discrete equations</span>
+          <span class="pa">E. Messina, <span class="me">M. Pezzella</span>, A. Vecchio</span>
+          <span class="pv">Journal of Computational and Applied Mathematics · 425:115068 · 2023 · <a href="https://doi.org/10.1016/j.cam.2023.115068" target="_blank" rel="noopener">doi:10.1016/j.cam.2023.115068</a></span>
+        </li>
+        <li>
+          <span class="pt">A non-standard numerical scheme for an age-of-infection epidemic model</span>
+          <span class="pa">E. Messina, <span class="me">M. Pezzella</span>, A. Vecchio</span>
+          <span class="pv">Journal of Computational Dynamics · 9(2):239–252 · 2022 · <a href="https://doi.org/10.3934/jcd.2021029" target="_blank" rel="noopener">doi:10.3934/jcd.2021029</a></span>
+        </li>
+        <li>
+          <span class="pt">Positive Numerical Approximation of Integro-Differential Epidemic Model</span>
+          <span class="pa">E. Messina, <span class="me">M. Pezzella</span>, A. Vecchio</span>
+          <span class="pv">Axioms · 11(2):69 · 2022 · <a href="https://doi.org/10.3390/axioms11020069" target="_blank" rel="noopener">doi:10.3390/axioms11020069</a></span>
+        </li>
+      </ol>
+    </div>
+
+    <div class="pubgroup reveal">
+      <h3>Preprints <span class="count">6</span></h3>
+      <ol class="pubs">
+        <li>
+          <span class="pt">EPITIME: A Computational Framework for Integral Epidemic Models with Structure-Preserving Discretizations <span class="tag pre">preprint</span></span>
+          <span class="pa">B. Buonomo, E. Messina, C. Panico, <span class="me">M. Pezzella</span>, G. Zanghirati</span>
+          <span class="pv">arXiv · 2026 · <a href="https://doi.org/10.48550/arXiv.2605.00067" target="_blank" rel="noopener">doi:10.48550/arXiv.2605.00067</a></span>
+        </li>
+        <li>
+          <span class="pt">Stable Positive Integral Deferred Correction Methods for Positive Dynamical Systems <span class="tag pre">preprint</span></span>
+          <span class="pa"><span class="me">M. Pezzella</span></span>
+          <span class="pv">arXiv · 2026 · <a href="https://doi.org/10.48550/arXiv.2606.29523" target="_blank" rel="noopener">doi:10.48550/arXiv.2606.29523</a></span>
+        </li>
+        <li>
+          <span class="pt">De la Vallée Poussin-type approximation for solving some Fredholm integral equations <span class="tag pre">preprint</span></span>
+          <span class="pa">D. Mezzanotte, D. Occorsio, <span class="me">M. Pezzella</span>, W. Themistoclakis</span>
+          <span class="pv">arXiv · 2026 · <a href="https://doi.org/10.48550/arXiv.2606.27178" target="_blank" rel="noopener">doi:10.48550/arXiv.2606.27178</a></span>
+        </li>
+        <li>
+          <span class="pt">A Rational Discrete Collocation Method for Second-Kind Fredholm Equations <span class="tag pre">preprint</span></span>
+          <span class="pa">D. Mezzanotte, D. Occorsio, <span class="me">M. Pezzella</span>, W. Themistoclakis</span>
+          <span class="pv">arXiv · 2026 · <a href="https://doi.org/10.48550/arXiv.2607.17179" target="_blank" rel="noopener">doi:10.48550/arXiv.2607.17179</a></span>
+        </li>
+        <li>
+          <span class="pt">Early detection and long-term prediction of pigment degradation in paintings through data-informed mathematical modelling <span class="tag pre">preprint</span></span>
+          <span class="pa">S. Mattana, <span class="me">M. Pezzella</span>, F. Rosi, M. Cotte, A. Romani, C. Miliani, R. Natalini, L. Monico</span>
+          <span class="pv">arXiv · 2026</span>
+        </li>
+        <li>
+          <span class="pt">Finite elements for the space approximation of a differential model for salts crystallization <span class="tag pre">preprint</span></span>
+          <span class="pa">A. Aimi, G. Bretti, G. Di Credico, F. Freddi, C. Guardasoni, <span class="me">M. Pezzella</span></span>
+          <span class="pv">arXiv · 2026 · <a href="https://doi.org/10.48550/arXiv.2602.16303" target="_blank" rel="noopener">doi:10.48550/arXiv.2602.16303</a></span>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TALKS ==================== -->
+<section id="talks">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">04 — Talks</span>
+      <h2>Selected talks</h2>
+      <p>Invited and contributed talks at conferences and institutes across Italy and Germany.</p>
+    </div>
+    <ul class="tl reveal">
+      <li>
+        <span class="when">Feb 2026</span>
+        <span class="what"><b>Numerical Methods for Inverse Problems in Porous Media Filtration for Heritage Science</b><span>GNCS Workshop — Institute for Applied Mathematics, Rome</span></span>
+      </li>
+      <li>
+        <span class="when">Jan 2026</span>
+        <span class="what"><b>Structure-Preserving Numerical Approximations of Non-Local Photochemical Dynamics</b><span>ATMA 2026 — University of Calabria, Rende</span></span>
+      </li>
+      <li>
+        <span class="when">Oct 2025</span>
+        <span class="what"><b>Predictive Modeling of Cadmium Pigments Degradation via Integro-Differential Approaches</b> <span class="tag">invited</span><span>Math4Cult — CNR-IAC, Rome</span></span>
+      </li>
+      <li>
+        <span class="when">Oct 2025</span>
+        <span class="what"><b>A Novel Rational Interpolation Method for Solving Fredholm Integral Equations</b><span>AQuA25 — Sardinia</span></span>
+      </li>
+      <li>
+        <span class="when">Apr 2025</span>
+        <span class="what"><b>From Time Integration to Optimal Control of Production–Destruction Systems</b> <span class="tag">invited</span><span>Institute for Applied Mathematics, Rome</span></span>
+      </li>
+      <li>
+        <span class="when">Feb 2025</span>
+        <span class="what"><b>Numerical Simulation and Optimal Control of Production–Destruction Systems</b> <span class="tag">invited</span><span>Scuola Superiore Meridionale, Naples</span></span>
+      </li>
+      <li>
+        <span class="when">2023</span>
+        <span class="what"><b>Unconditionally Positive and Conservative Modified Patankar Methods</b><span>University of Kassel · MLU Halle-Wittenberg · Fraunhofer ITWM, Germany</span></span>
+      </li>
+      <li>
+        <span class="when">Sep 2023</span>
+        <span class="what"><b>Conservative Multistep Methods for Production–Destruction Differential Systems</b><span>SIMAI 2023 &amp; IMACS 2023 — Matera &amp; Rome</span></span>
+      </li>
+    </ul>
+    <p class="more">A complete record of 25 talks, posters and conferences is in the <a href="cv.pdf">full CV</a>.</p>
+  </div>
+</section>
+
+<!-- ==================== TEACHING ==================== -->
+<section id="teaching">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">05 — Teaching</span>
+      <h2>In the classroom</h2>
+    </div>
+    <div class="grid2">
+      <div class="prose reveal">
+        <p><strong>Currently teaching.</strong> <em>Matematica ed Elementi di Statistica</em> (MATH-05/A, 9 CFU, 72 hours) for the BSc in Industrial Biomolecular Biotechnology at the University of Naples Federico II — as lecturer responsible for lectures, examinations and grading.</p>
+        <p>Before this professorship I spent several years as a PhD and undergraduate teaching assistant in mathematical analysis and scientific computing, and two years as a high-school mathematics teaching intern — teaching is something I have kept close throughout.</p>
+      </div>
+      <div class="reveal">
+        <ul class="tl" style="margin-top:2px">
+          <li><span class="when">2025 / 26</span><span class="what"><b>Matematica ed Elementi di Statistica</b><span>BSc Industrial Biomolecular Biotechnology</span></span></li>
+          <li><span class="when">2022 – 24</span><span class="what"><b>Matematica 1</b><span>BSc Chemistry &amp; Industrial Chemistry</span></span></li>
+          <li><span class="when">2022 / 23</span><span class="what"><b>Calcolo Scientifico</b><span>MSc Mathematics</span></span></li>
+          <li><span class="when">2021 / 22</span><span class="what"><b>Matematica 2</b><span>BSc Chemistry</span></span></li>
+          <li><span class="when">2021 – 23</span><span class="what"><b>Laboratorio di Programmazione e Calcolo</b><span>BSc Mathematics</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== OUTREACH ==================== -->
+<section id="outreach">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">06 — Outreach</span>
+      <h2>Mathematics, out loud</h2>
+      <p>Bringing logic, cryptography and mathematical reasoning to festivals, schools and the wider public.</p>
+    </div>
+    <ul class="tl reveal">
+      <li><span class="when">Dec 2025</span><span class="what"><b>“La matematica al servizio del patrimonio culturale”</b><span>Feature in <em>La Repubblica</em> — Year 50, No. 292, p. 30</span></span></li>
+      <li><span class="when">2025 – 26</span><span class="what"><b>COMICON, Naples — mathematical escape rooms &amp; games</b><span>“Franky e l’enigma dei nodi di corda”, “L’equilibrio perduto reloaded”</span></span></li>
+      <li><span class="when">2024 – 25</span><span class="what"><b>STREETS — European Researchers’ Night</b><span>Science dissemination with CREO (Campania REte Outreach), Naples</span></span></li>
+      <li><span class="when">Oct 2024</span><span class="what"><b>Futuro Remoto, Città della Scienza</b><span>CO-SCIENZE event, Naples</span></span></li>
+      <li><span class="when">Apr 2025</span><span class="what"><b>Parla Potabile — logic &amp; cryptography lab</b><span>Scugnizzo Liberato, Naples (PONYS association)</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section id="contact" style="border-bottom:none">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">07 — Contact</span>
+      <h2>Get in touch &amp; find me elsewhere</h2>
+      <p>For collaborations, seminars or student supervision, email is best.</p>
+    </div>
+    <div class="reveal">
+      <div class="links">
+        <a class="link-chip" href="mailto:mario.pezzella@cnr.it"><span class="dotm"></span>mario.pezzella@cnr.it <small>· CNR</small></a>
+        <a class="link-chip" href="mailto:mario.pezzella@unina.it"><span class="dotm"></span>mario.pezzella@unina.it <small>· UniNA</small></a>
+      </div>
+      <div class="links" style="margin-top:14px">
+        <a class="link-chip" href="https://scholar.google.com/citations?user=yE9ykq4AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="link-chip" href="https://orcid.org/0000-0002-1869-945X" target="_blank" rel="noopener">ORCID <small>0000-0002-1869-945X</small></a>
+        <a class="link-chip" href="https://www.scopus.com/authid/detail.uri?authorId=57224980601" target="_blank" rel="noopener">Scopus</a>
+        <a class="link-chip" href="https://www.webofscience.com/wos/author/record/AFO-2068-2022" target="_blank" rel="noopener">Web of Science</a>
+        <a class="link-chip" href="https://www.researchgate.net/profile/Mario-Pezzella-2" target="_blank" rel="noopener">ResearchGate</a>
+        <a class="link-chip" href="https://github.com/MarioPezzella" target="_blank" rel="noopener">GitHub</a>
+        <a class="link-chip" href="https://www.instagram.com/mario.pez96/" target="_blank" rel="noopener">Instagram</a>
+        <a class="link-chip" href="https://linktr.ee/MarioPezzella" target="_blank" rel="noopener">Linktree</a>
+      </div>
+      <a class="cta-cv" href="cv.pdf">Download full CV <span class="arrow">↓</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="yr">2026</span> Mario Pezzella</span>
+    <span>Naples, Italy · CNR-IAC “Mauro Picone” · Univ. Federico II</span>
+    <span><a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Draw the hero curve once fonts/layout settle
+  window.addEventListener('load', function(){
+    var p = document.querySelector('.hero-grid .draw');
+    if(p && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      p.style.transition = 'stroke-dashoffset 2.4s cubic-bezier(.22,.61,.36,1)';
+      requestAnimationFrame(function(){ p.style.strokeDashoffset = '0'; });
+    } else if(p){ p.style.strokeDashoffset = '0'; }
+  });
+
+  // Reveal sections on scroll
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
