@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Mario Pezzella — Numerical Analysis &amp; Applied Mathematics</title>
-<meta name="description" content="Mario Pezzella is a researcher in numerical analysis and applied mathematics. His work concerns geometric and structure-preserving numerical methods, with applications to dynamical systems, epidemic modelling, heritage science, approximation theory and hydrology.">
+<meta name="description" content="Mario Pezzella is a researcher in numerical analysis and applied mathematics. His work concerns geometric and structure-preserving numerical methods, with applications to dynamical systems, epidemic modelling, heritage science, combustion, approximation theory and hydrology.">
 <meta name="author" content="Mario Pezzella">
-<meta name="keywords" content="Mario Pezzella, numerical analysis, applied mathematics, geometric integration, structure-preserving methods, Modified Patankar, SPIDeC, production-destruction systems, integro-differential equations, epidemic models, EPITIME, cultural heritage, cadmium yellow degradation, Fredholm integral equations, rational collocation, Kalman filter, hydrology, University of Naples Federico II, CNR IAC">
+<meta name="keywords" content="Mario Pezzella, numerical analysis, applied mathematics, geometric integration, structure-preserving methods, Modified Patankar, SPIDeC, production-destruction systems, integro-differential equations, epidemic models, EPITIME, cultural heritage, cadmium yellow degradation, Fredholm integral equations, rational collocation, Kalman filter, hydrology, finite-time blow-up, Frank-Kamenetskii equation, operator splitting, nonstandard finite differences, University of Naples Federico II, CNR IAC">
 <link rel="canonical" href="https://mariopezzella.github.io/">
 
 <!-- Open Graph / social sharing -->
@@ -45,13 +45,15 @@
     { "@type": "Organization", "name": "INdAM – GNCS" },
     { "@type": "Organization", "name": "Unione Matematica Italiana (UMI)" },
     { "@type": "Organization", "name": "SIMAI – Italian Society of Applied and Industrial Mathematics" },
-    { "@type": "Organization", "name": "RITA – Rete Italiana Teoria dell'Approssimazione" }
+    { "@type": "Organization", "name": "RITA – Rete Italiana Teoria dell'Approssimazione" },
+    { "@type": "Organization", "name": "UMI-TAA – Teoria dell'Approssimazione e Applicazioni", "url": "https://umi-taa.sites.dmi.unipg.it/index.html" }
   ],
   "knowsAbout": [
     "Numerical Analysis", "Geometric integration", "Structure-preserving numerical methods",
     "Production–destruction systems", "Integro-differential equations", "Epidemic models",
     "Mathematics for cultural heritage", "Fredholm integral equations", "Approximation theory",
-    "Optimal control", "Inverse problems", "Kalman filtering", "Hydrology"
+    "Optimal control", "Inverse problems", "Kalman filtering", "Hydrology",
+    "Operator splitting", "Finite-time blow-up"
   ],
   "email": "mailto:mario.pezzella@unina.it",
   "sameAs": [
@@ -118,7 +120,27 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(242,245,249,.88);
   background:var(--accent);transition:right .28s ease}
 .nav-links a:hover{color:var(--ink)}
 .nav-links a:hover::after{right:0}
-@media(max-width:860px){.nav-links{display:none}}
+.nav-toggle{display:none}
+@media(max-width:860px){
+  .nav-toggle{display:inline-flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-size:12px;
+    letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.55);border:1px solid var(--line);
+    border-radius:2px;padding:8px 12px;color:var(--ink);cursor:pointer}
+  .nav-toggle .burger{position:relative;width:16px;height:2px;background:currentColor;transition:background .2s}
+  .nav-toggle .burger::before,.nav-toggle .burger::after{content:"";position:absolute;left:0;top:0;width:16px;height:2px;
+    background:currentColor;transition:transform .2s}
+  .nav-toggle .burger::before{transform:translateY(-5px)}
+  .nav-toggle .burger::after{transform:translateY(5px)}
+  header.nav.open .nav-toggle .burger{background:transparent}
+  header.nav.open .nav-toggle .burger::before{transform:rotate(45deg)}
+  header.nav.open .nav-toggle .burger::after{transform:rotate(-45deg)}
+  .nav-links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;flex-wrap:nowrap;
+    background:var(--paper);border-bottom:1px solid var(--line);padding:4px 28px 12px;
+    box-shadow:0 18px 30px -22px rgba(27,35,51,.45);max-height:calc(100vh - 60px);overflow-y:auto}
+  header.nav.open .nav-links{display:flex}
+  .nav-links a{font-size:13px;padding:13px 0;border-bottom:1px solid var(--line-soft)}
+  .nav-links a:last-child{border-bottom:0}
+  .nav-links a::after{display:none}
+}
 
 /* =====================  HERO  ===================== */
 .hero{position:relative;overflow:hidden;scroll-margin-top:56px}
@@ -229,27 +251,29 @@ table.bib td{font-variant-numeric:tabular-nums}
 table.bib tr.hi td{color:var(--accent-deep);font-weight:600}
 .note{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink-3);margin-top:12px}
 
-/* collaboration network */
-.net-wrap{position:relative;max-width:860px;margin:18px auto 0}
+/* collaboration network — same force-directed layout as the CV (make_network.py) */
+.net-wrap{position:relative;max-width:1000px;margin:18px auto 0}
+.net-scroll{width:100%}
 .net{width:100%;height:auto;display:block;overflow:visible}
-.net .spoke{stroke-opacity:.32;transition:stroke-opacity .2s}
-.net .chord{fill:none;stroke:var(--ink);stroke-opacity:.22;stroke-dasharray:3 4;transition:stroke-opacity .2s}
+.net .spoke{stroke:#8b93a3;stroke-opacity:.6;transition:stroke-opacity .2s}
+.net .chord{fill:none;stroke:#6b7385;stroke-opacity:.5;stroke-width:1.1;stroke-dasharray:3.5 3;transition:stroke-opacity .2s}
 .net .node{cursor:pointer;outline:none;transition:opacity .2s}
-.net .node text{font-family:"Spectral",Georgia,serif;font-size:14px;fill:var(--ink-2)}
+.net .node text{font-family:"Spectral",Georgia,serif;font-size:16.5px;fill:var(--ink-2)}
+.net .node rect{fill:var(--paper);fill-opacity:.9}
 .net .node:hover text,.net .node:focus text,.net .node.on text{fill:var(--ink)}
-.net .node:focus-visible circle{stroke:var(--ink);stroke-width:2}
+.net .node:focus-visible circle{stroke:var(--ink);stroke-width:2.2}
 .net.focus .node:not(.on){opacity:.15}
-.net.focus .spoke:not(.on){stroke-opacity:.05}
-.net.focus .spoke.on{stroke-opacity:.9}
-.net.focus .chord:not(.on){stroke-opacity:.04}
-.net.focus .chord.on{stroke-opacity:.75}
-@media(max-width:600px){.net .node text{font-size:17px}}
+.net.focus .spoke:not(.on){stroke-opacity:.06}
+.net.focus .spoke.on{stroke-opacity:.95}
+.net.focus .chord:not(.on){stroke-opacity:.05}
+.net.focus .chord.on{stroke-opacity:.85}
+@media(max-width:640px){.net-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.net{min-width:680px}}
 .legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 0}
 .legend button{font-family:"JetBrains Mono",monospace;font-size:12px;background:transparent;border:1px solid var(--line);
   border-radius:2px;padding:7px 12px;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:border-color .2s}
 .legend button:hover{border-color:var(--ink-3)}
 .legend button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);background:#fff}
-.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block;box-sizing:border-box}
 .legend small{color:var(--ink-3)}
 .net-tip{position:absolute;z-index:5;pointer-events:none;background:var(--paper);border:1px solid var(--line);
   box-shadow:0 18px 40px -22px rgba(27,35,51,.45);padding:12px 15px;border-radius:3px;width:max-content;max-width:290px;
@@ -343,7 +367,8 @@ footer{padding:48px 0 60px;background:var(--paper)}
 <header class="nav">
   <div class="nav-inner">
     <a class="brand" href="#top">Mario Pezzella<span class="dot"></span></a>
-    <nav class="nav-links" aria-label="Primary">
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks"><span class="burger" aria-hidden="true"></span><span class="lbl">Menu</span></button>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
       <a href="#about">About</a>
       <a href="#research">Research</a>
       <a href="#impact">Network</a>
@@ -412,7 +437,7 @@ footer{padding:48px 0 60px;background:var(--paper)}
     </div>
     <div class="about-grid">
       <div class="prose reveal">
-        <p>My research lies at the intersection of <strong>numerical analysis and applied mathematics</strong>, with a focus on the construction and analysis of <strong>geometric and structure-preserving discretizations</strong>. A central objective is to establish numerical methods that retain relevant qualitative properties of the continuous problem, including positivity, conservation laws and long-time dynamical behaviour, at the fully discrete level. These methods are studied in connection with differential and integro-differential models arising in epidemiology, biology, chemical kinetics, cultural heritage and hydrology.</p>
+        <p>My research lies at the intersection of <strong>numerical analysis and applied mathematics</strong>, with a focus on the construction and analysis of <strong>geometric and structure-preserving discretizations</strong>. A central objective is to establish numerical methods that retain relevant qualitative properties of the continuous problem, including positivity, conservation laws and long-time dynamical behaviour, at the fully discrete level. These methods are studied in connection with differential and integro-differential models arising in epidemiology, biology, chemical kinetics, combustion, cultural heritage and hydrology.</p>
         <p>I received my Ph.D. in Mathematics and Applications from the <strong>University of Naples Federico II</strong> in 2024, with <em>Ottimo cum laude</em> and the <em>Doctor Europaeus</em> distinction. From 2024 to 2026, I was a fixed-term researcher at the <strong>Institute for Applied Mathematics “Mauro Picone” (CNR-IAC)</strong>, where my research was conducted within the national PNRR project <a href="https://www.fondazionechanges.org/en" target="_blank" rel="noopener">CHANGES</a> on heritage science. I am currently a postdoctoral researcher at the University of Naples Federico II, where I also hold an adjunct teaching position, and an associate researcher at CNR-IAC, contributing to the activities of the <em>Sportello Matematico</em>.</p>
       </div>
       <div class="reveal">
@@ -443,9 +468,9 @@ footer{padding:48px 0 60px;background:var(--paper)}
       <div class="theme">
         <span class="n">i</span>
         <h3>Structure-preserving integrators</h3>
-        <p>This research concerns unconditionally positive and conservative discretizations for production–destruction systems and, more generally, positive dynamical systems. Modified Patankar linear multistep (MPLM) methods provide multistep extensions of the Patankar approach with arbitrarily high order. Stable Positive Integral Deferred Correction (SPIDeC) methods combine explicit time integration with L-stability and parallelizable correction sweeps, while preserving positivity and equilibria for arbitrary time-step sizes.</p>
+        <p>This research concerns unconditionally positive and conservative discretizations for production–destruction systems and, more generally, positive dynamical systems. Modified Patankar linear multistep (MPLM) methods provide multistep extensions of the Patankar approach with arbitrarily high order. Stable Positive Integral Deferred Correction (SPIDeC) methods combine explicit time integration with L-stability and parallelizable correction sweeps, while preserving positivity and equilibria for arbitrary time-step sizes. The same principles extend to parabolic problems with finite-time blow-up: for the Frank–Kamenetskii equation of thermal ignition, a Strang splitting with exactly integrated subflows and a compact nonstandard scheme of fourth order in space avoid nonlinear solvers and provide computable estimates of the blow-up time.</p>
         <p class="key">The SPIDeC construction overcomes the classical order-one barrier for unconditionally positive methods. Numerical experiments also indicate efficiency gains of two to three orders of magnitude over Patankar-type schemes when some solution components approach zero.</p>
-        <span class="ref">J. Sci. Comput. 2025 · CNSNS 2026 · SPIDeC under review</span>
+        <span class="ref">J. Sci. Comput. 2025 · CNSNS 2026 · SPIDeC and blow-up preprints under review</span>
       </div>
       <div class="theme">
         <span class="n">ii</span>
@@ -494,6 +519,13 @@ footer{padding:48px 0 60px;background:var(--paper)}
         <li><span class="when">2022 – 24</span><span class="what"><b>INdAM-GNCS Projects</b><span>Three projects on nonlocal, fractional and integral evolution models</span></span></li>
       </ul>
     </div>
+
+    <div class="projects reveal">
+      <h3 class="sub">Grants &amp; awards</h3>
+      <ul class="tl sm">
+        <li><span class="when">2026</span><span class="what"><b>Participation grant</b><span>Summer school <a href="https://sites.google.com/uniroma1.it/pattern-formation/home" target="_blank" rel="noopener">Pattern Formation: Analysis &amp; Numerics</a>, Sapienza University of Rome · competitive selection; covered registration, accommodation and travel</span></span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -508,9 +540,9 @@ footer{padding:48px 0 60px;background:var(--paper)}
 
     <div class="stats reveal">
       <div class="stat"><span class="num" data-count="13">13</span><span class="lbl">journal articles</span></div>
-      <div class="stat"><span class="num" data-count="5">5</span><span class="lbl">preprints under review</span></div>
+      <div class="stat"><span class="num" data-count="6">6</span><span class="lbl">preprints under review</span></div>
       <div class="stat"><span class="num" data-count="3">3</span><span class="lbl">single-authored works</span></div>
-      <div class="stat"><span class="num" data-count="30">30</span><span class="lbl">co-authors</span></div>
+      <div class="stat"><span class="num" data-count="31">31</span><span class="lbl">co-authors</span></div>
       <div class="stat"><span class="num" data-count="26">26</span><span class="lbl">talks · 3 invited</span></div>
       <div class="stat"><span class="num" data-count="18">18</span><span class="lbl">journals as reviewer</span></div>
     </div>
@@ -518,8 +550,11 @@ footer{padding:48px 0 60px;background:var(--paper)}
     <div class="impact">
       <div class="reveal">
         <h3 class="sub">Output per year</h3>
-        <svg class="bars" viewBox="0 0 440 226" role="img" aria-label="Output per year. Journal articles: 2022, 2; 2023, 2; 2024, 1; 2025, 3; 2026, 5. Preprints: 5 in 2026.">
+        <svg class="bars" viewBox="0 0 440 246" role="img" aria-label="Output per year. Journal articles: 2022, 2; 2023, 2; 2024, 1; 2025, 3; 2026, 5. Preprints: 6 in 2026.">
           <g font-family="JetBrains Mono, monospace" font-size="11" fill="#666e80">
+            <rect x="60" y="6" width="10" height="10" fill="#1a4f8b"/><text x="76" y="15" fill="#3d4659">Journal articles</text>
+            <rect x="200" y="6" width="10" height="10" fill="#c6d5ea" stroke="#1a4f8b"/><text x="216" y="15" fill="#3d4659">Preprints</text>
+            <g transform="translate(0,20)">
             <g stroke="#d5dde8" stroke-width="1">
               <line x1="44" x2="430" y1="190" y2="190" stroke="#3d4659"/>
               <line x1="44" x2="430" y1="160" y2="160"/>
@@ -527,25 +562,25 @@ footer{padding:48px 0 60px;background:var(--paper)}
               <line x1="44" x2="430" y1="100" y2="100"/>
               <line x1="44" x2="430" y1="70" y2="70"/>
               <line x1="44" x2="430" y1="40" y2="40"/>
+              <line x1="44" x2="430" y1="10" y2="10"/>
             </g>
             <g text-anchor="end">
               <text x="36" y="194">0</text><text x="36" y="164">2</text><text x="36" y="134">4</text>
-              <text x="36" y="104">6</text><text x="36" y="74">8</text><text x="36" y="44">10</text>
+              <text x="36" y="104">6</text><text x="36" y="74">8</text><text x="36" y="44">10</text><text x="36" y="14">12</text>
             </g>
             <rect x="70" y="160" width="42" height="30" fill="#1a4f8b"/>
             <rect x="140" y="160" width="42" height="30" fill="#1a4f8b"/>
             <rect x="210" y="175" width="42" height="15" fill="#1a4f8b"/>
             <rect x="280" y="145" width="42" height="45" fill="#1a4f8b"/>
             <rect x="350" y="115" width="42" height="75" fill="#1a4f8b"/>
-            <rect x="350" y="40" width="42" height="75" fill="#c6d5ea" stroke="#1a4f8b" stroke-width="1"/>
+            <rect x="350" y="25" width="42" height="90" fill="#c6d5ea" stroke="#1a4f8b" stroke-width="1"/>
             <g text-anchor="middle" fill="#3d4659">
               <text x="91" y="154">2</text><text x="161" y="154">2</text><text x="231" y="169">1</text>
-              <text x="301" y="139">3</text><text x="371" y="34">5 + 5</text>
+              <text x="301" y="139">3</text><text x="371" y="19">5 + 6</text>
               <text x="91" y="208">2022</text><text x="161" y="208">2023</text><text x="231" y="208">2024</text>
               <text x="301" y="208">2025</text><text x="371" y="208">2026</text>
             </g>
-            <rect x="60" y="6" width="10" height="10" fill="#1a4f8b"/><text x="76" y="15" fill="#3d4659">Journal articles</text>
-            <rect x="200" y="6" width="10" height="10" fill="#c6d5ea" stroke="#1a4f8b"/><text x="216" y="15" fill="#3d4659">Preprints</text>
+            </g>
           </g>
         </svg>
       </div>
@@ -560,8 +595,8 @@ footer{padding:48px 0 60px;background:var(--paper)}
           </thead>
           <tbody>
             <tr><td>Documents</td><td>13</td><td>13</td><td>–</td></tr>
-            <tr><td>Citations</td><td>88</td><td>84</td><td>154</td></tr>
-            <tr><td>Citing documents</td><td>41</td><td>40</td><td>–</td></tr>
+            <tr><td>Citations</td><td>89</td><td>84</td><td>154</td></tr>
+            <tr><td>Citing documents</td><td>42</td><td>40</td><td>–</td></tr>
             <tr class="hi"><td>h-index</td><td>7</td><td>7</td><td>8</td></tr>
             <tr><td>i10-index</td><td>–</td><td>–</td><td>7</td></tr>
           </tbody>
@@ -571,16 +606,18 @@ footer{padding:48px 0 60px;background:var(--paper)}
     </div>
 
     <div class="reveal">
-      <h3 class="sub">Collaboration network <span class="count">30 co-authors · 4 areas</span></h3>
+      <h3 class="sub">Collaboration network <span class="count">31 co-authors · 4 areas</span></h3>
       <div class="net-wrap">
-        <svg id="net" class="net" viewBox="-20 -20 840 840" role="img" aria-labelledby="netTitle netDesc">
+        <div class="net-scroll">
+        <svg id="net" class="net" viewBox="-510 -360 1020 720" role="img" aria-labelledby="netTitle netDesc">
           <title id="netTitle">Collaboration network of Mario Pezzella</title>
-          <desc id="netDesc">Radial graph with Mario Pezzella at the centre and thirty co-authors grouped in four areas: geometric integration and control, approximation theory, hydrology, heritage science. Node size is proportional to the number of joint works.</desc>
+          <desc id="netDesc">Network graph with Mario Pezzella at the centre and thirty-one co-authors in four areas: geometric integration and control, approximation theory, hydrology, heritage science. Node size is proportional to the number of joint works; dashed lines join co-authors of a common work.</desc>
         </svg>
+        </div>
         <div class="net-tip" id="netTip" aria-hidden="true"></div>
       </div>
       <div class="legend" id="netLegend" aria-label="Filter by research area"></div>
-      <p class="net-cap">Node size ∝ number of joint works · dashed arcs join co-authors of a common work · hover or tap a name for affiliation and joint papers.</p>
+      <p class="net-cap">Node size ∝ number of joint works · dashed lines join co-authors of a common work · hover or tap a name for affiliation and joint papers.</p>
     </div>
   </div>
 </section>
@@ -666,7 +703,7 @@ footer{padding:48px 0 60px;background:var(--paper)}
     </div>
 
     <div class="pubgroup reveal">
-      <h3 class="sub">Preprints <span class="count">5</span></h3>
+      <h3 class="sub">Preprints <span class="count">6</span></h3>
       <ol class="pubs cont">
         <li>
           <span class="pt">A FEM based IMEX approach for the approximation of a nonlinear differential model for salts crystallization <span class="tag pre">preprint</span></span>
@@ -692,6 +729,11 @@ footer{padding:48px 0 60px;background:var(--paper)}
           <span class="pt">Adaptive Kalman Filtering for Streamflow Models with Application to the Camastra Basin <span class="tag pre">under review</span></span>
           <span class="pa"><span class="me">M. Pezzella</span>, L. Cimorelli, L. D’Amore, S. Cuomo</span>
           <span class="pv">arXiv · 2026 · <a href="https://doi.org/10.48550/arXiv.2611.04922" target="_blank" rel="noopener">doi:10.48550/arXiv.2611.04922</a></span>
+        </li>
+        <li>
+          <span class="pt">Structure-preserving approximations of a combustion model with finite-time blow-up <span class="tag pre">under review</span></span>
+          <span class="pa"><span class="me">M. Pezzella</span>, Y. O. Tijani</span>
+          <span class="pv">arXiv · 2026 · <a href="https://doi.org/10.48550/arXiv.2612.08714" target="_blank" rel="noopener">doi:10.48550/arXiv.2612.08714</a></span>
         </li>
       </ol>
     </div>
@@ -763,7 +805,7 @@ footer{padding:48px 0 60px;background:var(--paper)}
       </ul>
     </div>
 
-    <p class="more">Posters (7, including the Gordon Research Conference on Scientific Methods in Cultural Heritage Research, 2026) and the 31 conferences and workshops attended are listed in the <a href="cv.pdf">full CV</a>.</p>
+    <p class="more">Posters (8, including the Gordon Research Conference on Scientific Methods in Cultural Heritage Research, 2026, and <em>EPITIME – EPidemic Integral models TIMe-profile Explorer</em> at the DESTINY workshop on Stochastic Numerical Modelling for Sustainable Innovation, Salerno, December 2026) and the 32 conferences and workshops attended are listed in the <a href="cv.pdf">full CV</a>.</p>
   </div>
 </section>
 
@@ -858,7 +900,7 @@ footer{padding:48px 0 60px;background:var(--paper)}
           <h3 class="sub">Memberships</h3>
           <ul class="tl sm">
             <li><span class="when">2020 –</span><span class="what"><b>INdAM-GNCS</b><span>National Group for Scientific Computing</span></span></li>
-            <li><span class="when">2022 –</span><span class="what"><b>UMI</b><span>Unione Matematica Italiana · research group UMI-TAA (2026 –)</span></span></li>
+            <li><span class="when">2022 –</span><span class="what"><b>UMI</b><span>Unione Matematica Italiana · research group <a href="https://umi-taa.sites.dmi.unipg.it/index.html" target="_blank" rel="noopener">UMI-TAA</a>, Approximation Theory and Applications (2026 –)</span></span></li>
             <li><span class="when">2023 –</span><span class="what"><b>SIMAI</b><span>Italian Society of Applied and Industrial Mathematics · activity group ANA&amp;A</span></span></li>
             <li><span class="when">2025 –</span><span class="what"><b>RITA</b><span>Rete Italiana Teoria dell’Approssimazione</span></span></li>
           </ul>
@@ -910,6 +952,19 @@ footer{padding:48px 0 60px;background:var(--paper)}
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('yr').textContent = new Date().getFullYear();
 
+  /* ---------- mobile menu ---------- */
+  var navH = document.querySelector('header.nav'), navT = document.getElementById('navToggle');
+  function setMenu(open){
+    navH.classList.toggle('open', open);
+    navT.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navT.querySelector('.lbl').textContent = open ? 'Close' : 'Menu';
+  }
+  navT.addEventListener('click', function(e){ e.stopPropagation(); setMenu(!navH.classList.contains('open')); });
+  document.querySelectorAll('#navLinks a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+  document.addEventListener('click', function(e){ if(!navH.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && navH.classList.contains('open')){ setMenu(false); navT.focus(); } });
+  window.addEventListener('resize', function(){ if(window.innerWidth > 860) setMenu(false); });
+
   /* ---------- hero curve ---------- */
   window.addEventListener('load', function(){
     var p = document.querySelector('.hero-grid .draw');
@@ -950,12 +1005,15 @@ footer{padding:48px 0 60px;background:var(--paper)}
 
 /* =====================================================================
    COLLABORATION NETWORK
+   Same force-directed (Kamada–Kawai) layout as the CV, taller for the web:
+   positions from "python3 make_network.py --web" (network_positions_web.json,
+   cm, y upwards). Paste the new values into POS if the co-authors change.
    ===================================================================== */
 (function(){
   var svg = document.getElementById('net');
   if(!svg) return;
   var NS = 'http://www.w3.org/2000/svg';
-  var tip = document.getElementById('netTip'), wrap = svg.parentNode, lg = document.getElementById('netLegend');
+  var tip = document.getElementById('netTip'), wrap = svg.closest('.net-wrap'), lg = document.getElementById('netLegend');
 
   var CL = {
     geo:    ['Geometric integration & control', '#1a4f8b'],
@@ -978,7 +1036,8 @@ footer{padding:48px 0 60px;background:var(--paper)}
     salts:'FEM–IMEX salts crystallization — preprint',
     pig:'Early detection of pigment degradation — preprint',
     dvp:'De la Vallée Poussin approximation — preprint',
-    kal:'Adaptive Kalman filtering — preprint'
+    kal:'Adaptive Kalman filtering — preprint',
+    comb:'Combustion model with finite-time blow-up — preprint'
   };
   var DMA = 'Federico II · Dept. of Mathematics and Applications';
   var P = [
@@ -990,6 +1049,7 @@ footer{padding:48px 0 60px;background:var(--paper)}
     ['Zanghirati, G.','geo','University of Ferrara','cmes'],
     ['Cacace, S.','geo','Sapienza University of Rome','mpsl'],
     ['Oliviero, A.','geo','Politecnico di Milano','mpsl'],
+    ['Tijani, Y. O.','geo','University of the Witwatersrand, Johannesburg','comb'],
     ['Mezzanotte, D.','approx','Univ. of Basilicata & CNR-IAC, Naples','rdc dvp'],
     ['Occorsio, D.','approx','Univ. of Basilicata & CNR-IAC, Naples','rdc dvp'],
     ['Themistoclakis, W.','approx','CNR-IAC, Naples','rdc dvp'],
@@ -1014,6 +1074,46 @@ footer{padding:48px 0 60px;background:var(--paper)}
     ['Guardasoni, C.','herit','University of Parma','salts']
   ];
 
+  var POS = {
+    'Messina':[-1.992,2.914],
+    'Vecchio':[-3.788,1.057],
+    'Buonomo':[1.160,4.459],
+    'Panico':[-2.500,4.524],
+    'Zanghirati':[-0.513,4.899],
+    'Izzo':[-5.224,2.584],
+    'Ceseri':[6.125,-1.508],
+    'Natalini':[4.445,0.304],
+    'Cacace':[2.503,-0.740],
+    'Oliviero':[0.049,2.272],
+    'Tijani':[-3.993,3.463],
+    'Mezzanotte':[-3.193,-1.853],
+    'Occorsio':[-5.757,-2.162],
+    'Themistoclakis':[-3.984,-3.711],
+    'Mattana':[5.184,3.046],
+    'Rosi':[3.151,1.421],
+    'Cotte':[6.021,1.980],
+    'Romani':[2.529,2.820],
+    'Miliani':[6.302,0.693],
+    'Monico':[3.764,3.786],
+    'Cimorelli':[-6.329,-0.756],
+    "D'Amore":[-6.102,1.176],
+    'Cuomo':[-4.098,-0.452],
+    'Aimi':[5.192,-2.904],
+    'Bretti':[0.885,-3.067],
+    'Di Credico':[3.713,-4.134],
+    'Freddi':[1.789,-4.556],
+    'Guardasoni':[3.016,-2.319],
+    'Braun':[-0.135,-4.773],
+    'Di Fazio':[-1.771,-2.795],
+    'Medeghini':[-2.301,-4.410]
+  };
+
+  var K = 62;                       // px per cm of the CV figure
+  // opaque light tint of a colour on the page background, as fill=colour!22 in the CV
+  function tint(hex, t){
+    var a = [1,3,5].map(function(i){ return parseInt(hex.substr(i, 2), 16); }), bg = [242,245,249];
+    return 'rgb(' + a.map(function(v, i){ return Math.round(bg[i] + (v - bg[i])*t); }).join(',') + ')';
+  }
   function el(t, at, parent){
     var e = document.createElementNS(NS, t);
     for(var k in at) e.setAttribute(k, at[k]);
@@ -1021,14 +1121,11 @@ footer{padding:48px 0 60px;background:var(--paper)}
     return e;
   }
 
-  var cx = 400, cy = 400, R = 228, slots = P.length + 4, s = 0, prev = null;
   var nodes = P.map(function(p){
-    if(prev && p[1] !== prev) s++;
-    prev = p[1];
-    var a = -Math.PI/2 + (s + 0.5) * 2 * Math.PI / slots; s++;
+    var key = p[0].split(',')[0].replace('\u2019', "'"), xy = POS[key] || [0, 0];
     var w = p[3].split(' ');
-    return {name:p[0], cl:p[1], aff:p[2], works:w, a:a,
-            x:cx + R*Math.cos(a), y:cy + R*Math.sin(a), r:5 + 1.7*w.length};
+    return {name:p[0], cl:p[1], aff:p[2], works:w,
+            x:K*xy[0], y:-K*xy[1], r:K*(0.10 + 0.035*w.length), th:Math.atan2(xy[1], xy[0])};
   });
 
   var byWork = {}, nbr = nodes.map(function(){ return []; });
@@ -1038,50 +1135,89 @@ footer{padding:48px 0 60px;background:var(--paper)}
     var ix = byWork[w];
     for(var i = 0; i < ix.length; i++) for(var j = i+1; j < ix.length; j++){
       var k = ix[i] + '-' + ix[j];
-      pairs[k] = (pairs[k] || 0) + 1;
+      pairs[k] = 1;
       if(nbr[ix[i]].indexOf(ix[j]) < 0){ nbr[ix[i]].push(ix[j]); nbr[ix[j]].push(ix[i]); }
     }
   });
 
-  var gS = el('g', {}, svg), gC = el('g', {}, svg), gN = el('g', {}, svg);
+  var root = el('g', {}, svg);
+  var gS = el('g', {}, root), gC = el('g', {}, root), gN = el('g', {}, root), gL = el('g', {}, root);
   var spokeEls = nodes.map(function(n){
-    return el('line', {x1:cx, y1:cy, x2:n.x, y2:n.y, stroke:CL[n.cl][1],
-      'stroke-width':(0.8 + 0.45*n.works.length).toFixed(2), 'class':'spoke'}, gS);
+    return el('line', {x1:0, y1:0, x2:n.x.toFixed(1), y2:n.y.toFixed(1),
+      'stroke-width':(0.66 + 0.26*n.works.length).toFixed(2), 'class':'spoke'}, gS);
   });
   var chords = Object.keys(pairs).map(function(k){
     var ab = k.split('-'), a = +ab[0], b = +ab[1], A = nodes[a], B = nodes[b];
-    var mx = (A.x + B.x)/2, my = (A.y + B.y)/2;
-    var qx = cx + (mx - cx)*0.55, qy = cy + (my - cy)*0.55;
-    var e = el('path', {d:'M'+A.x.toFixed(1)+' '+A.y.toFixed(1)+' Q'+qx.toFixed(1)+' '+qy.toFixed(1)+' '+B.x.toFixed(1)+' '+B.y.toFixed(1),
-      'stroke-width':(0.7 + 0.3*pairs[k]).toFixed(2), 'class':'chord'}, gC);
+    var e = el('line', {x1:A.x.toFixed(1), y1:A.y.toFixed(1), x2:B.x.toFixed(1), y2:B.y.toFixed(1), 'class':'chord'}, gC);
     return {a:a, b:b, el:e};
   });
-  var nodeEls = nodes.map(function(n, i){
+
+  var nodeEls = [], labelEls = [];
+  nodes.forEach(function(n, i){
+    var col = CL[n.cl][1];
     var g = el('g', {'class':'node', tabindex:'0', role:'button',
       'aria-label':n.name + ' — ' + n.aff + ' — ' + n.works.length + ' joint work' + (n.works.length > 1 ? 's' : '')}, gN);
-    el('circle', {cx:n.x.toFixed(1), cy:n.y.toFixed(1), r:n.r.toFixed(1), fill:CL[n.cl][1]}, g);
-    var deg = n.a * 180 / Math.PI, left = Math.cos(n.a) < 0;
-    var lr = R + n.r + 7, lx = cx + lr*Math.cos(n.a), ly = cy + lr*Math.sin(n.a);
-    var t = el('text', {x:lx.toFixed(1), y:ly.toFixed(1), dy:'.35em', 'text-anchor':left ? 'end' : 'start',
-      transform:'rotate(' + (left ? deg + 180 : deg).toFixed(1) + ' ' + lx.toFixed(1) + ' ' + ly.toFixed(1) + ')'}, g);
-    t.textContent = n.name;
-    g.addEventListener('mouseenter', function(){ nodeFocus(i); });
+    el('circle', {cx:n.x.toFixed(1), cy:n.y.toFixed(1), r:n.r.toFixed(1), fill:tint(col, 0.22),
+      stroke:col, 'stroke-width':'1.3'}, g);
+    var lgp = el('g', {'class':'node', 'aria-hidden':'true'}, gL);
+    n.rect = el('rect', {rx:2, ry:2}, lgp);
+    n.t = el('text', {'text-anchor':'middle', 'dominant-baseline':'central'}, lgp);
+    n.t.textContent = n.name;
+    [g, lgp].forEach(function(x){
+      x.addEventListener('mouseenter', function(){ nodeFocus(i); });
+      x.addEventListener('mouseleave', restore);
+      x.addEventListener('click', function(e){ e.stopPropagation(); nodeFocus(i); });
+    });
     g.addEventListener('focus', function(){ nodeFocus(i); });
-    g.addEventListener('mouseleave', restore);
     g.addEventListener('blur', restore);
-    g.addEventListener('click', function(e){ e.stopPropagation(); nodeFocus(i); });
-    return g;
+    nodeEls.push(g); labelEls.push(lgp);
   });
-  var cg = el('g', {}, svg);
-  el('circle', {cx:cx, cy:cy, r:44, fill:'#0f3463'}, cg);
-  var ct = el('text', {x:cx, y:cy, dy:'.35em', 'text-anchor':'middle', fill:'#f2f5f9',
-    'font-family':'Spectral, Georgia, serif', 'font-size':'14', 'font-weight':'600'}, cg);
-  ct.textContent = 'M. Pezzella';
+
+  var cg = el('g', {'aria-hidden':'true'}, root);
+  el('circle', {cx:0, cy:0, r:(0.62*K).toFixed(1), fill:'#0f3463'}, cg);
+  var ct = el('text', {x:0, y:0, 'text-anchor':'middle', fill:'#f2f5f9',
+    'font-family':'Spectral, Georgia, serif', 'font-size':'15', 'font-weight':'600'}, cg);
+  el('tspan', {x:0, dy:'-0.15em'}, ct).textContent = 'M.';
+  el('tspan', {x:0, dy:'1.1em'}, ct).textContent = 'Pezzella';
+
+  /* labels: outward from the centre, anchored as in the CV (TikZ anchor = angle + 180) */
+  function placeLabels(){
+    var pad = 2.5, gap = 0.06*K;
+    nodes.forEach(function(n){
+      n.t.setAttribute('x', 0); n.t.setAttribute('y', 0);
+      var bb = n.t.getBBox();
+      var w = bb.width + 2*pad, h = bb.height + 2*pad;
+      var c = Math.cos(n.th), s = -Math.sin(n.th);
+      var px = n.x + (n.r + gap)*c, py = n.y + (n.r + gap)*s;
+      var sc = Math.min(Math.abs(c) > 1e-6 ? (w/2)/Math.abs(c) : 1e9, Math.abs(s) > 1e-6 ? (h/2)/Math.abs(s) : 1e9);
+      var mx = px + sc*c, my = py + sc*s;
+      // push the label outward until its box clears the node circle
+      for(var it = 0; it < 60; it++){
+        var qx = Math.max(mx - w/2, Math.min(n.x, mx + w/2)), qy = Math.max(my - h/2, Math.min(n.y, my + h/2));
+        if(Math.hypot(qx - n.x, qy - n.y) >= n.r + gap) break;
+        mx += c; my += s;
+      }
+      var ox = bb.x + bb.width/2, oy = bb.y + bb.height/2;
+      n.t.setAttribute('x', (mx - ox).toFixed(1)); n.t.setAttribute('y', (my - oy).toFixed(1));
+      n.rect.setAttribute('x', (mx - w/2).toFixed(1)); n.rect.setAttribute('y', (my - h/2).toFixed(1));
+      n.rect.setAttribute('width', w.toFixed(1)); n.rect.setAttribute('height', h.toFixed(1));
+    });
+    var b = root.getBBox(), m = 10;
+    svg.setAttribute('viewBox', [b.x - m, b.y - m, b.width + 2*m, b.height + 2*m].map(function(v){ return v.toFixed(1); }).join(' '));
+  }
+  // on narrow screens the map scrolls sideways: start centred on M. Pezzella
+  function centre(){
+    var sc = svg.parentNode;
+    if(sc.scrollWidth > sc.clientWidth) sc.scrollLeft = (sc.scrollWidth - sc.clientWidth)/2;
+  }
+  placeLabels(); centre();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ placeLabels(); centre(); });
 
   var pinned = null;
+  function setOn(j, on){ nodeEls[j].classList.toggle('on', on); labelEls[j].classList.toggle('on', on); }
   function nodeFocus(i){
     svg.classList.add('focus');
-    nodeEls.forEach(function(g, j){ g.classList.toggle('on', j === i || nbr[i].indexOf(j) >= 0); });
+    nodes.forEach(function(n, j){ setOn(j, j === i || nbr[i].indexOf(j) >= 0); });
     spokeEls.forEach(function(l, j){ l.classList.toggle('on', j === i); });
     chords.forEach(function(c){ c.el.classList.toggle('on', c.a === i || c.b === i); });
     showTip(i);
@@ -1090,7 +1226,7 @@ footer{padding:48px 0 60px;background:var(--paper)}
     svg.classList.add('focus');
     nodes.forEach(function(n, j){
       var on = n.cl === k;
-      nodeEls[j].classList.toggle('on', on);
+      setOn(j, on);
       spokeEls[j].classList.toggle('on', on);
     });
     chords.forEach(function(c){ c.el.classList.toggle('on', nodes[c.a].cl === k && nodes[c.b].cl === k); });
@@ -1116,10 +1252,10 @@ footer{padding:48px 0 60px;background:var(--paper)}
   document.addEventListener('click', function(){ restore(); });
 
   Object.keys(CL).forEach(function(k){
-    var cnt = nodes.filter(function(n){ return n.cl === k; }).length;
+    var cnt = nodes.filter(function(n){ return n.cl === k; }).length, col = CL[k][1];
     var b = document.createElement('button');
     b.type = 'button'; b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = '<i style="background:' + CL[k][1] + '"></i>' + CL[k][0].replace('&', '&amp;') + ' <small>' + cnt + '</small>';
+    b.innerHTML = '<i style="background:' + tint(col, 0.22) + ';border:1.5px solid ' + col + '"></i>' + CL[k][0].replace('&', '&amp;') + ' <small>' + cnt + '</small>';
     b.addEventListener('mouseenter', function(){ clusterFocus(k); });
     b.addEventListener('mouseleave', restore);
     b.addEventListener('click', function(e){
