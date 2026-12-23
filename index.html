@@ -7,7 +7,7 @@
 <title>Mario Pezzella — Numerical Analysis &amp; Applied Mathematics</title>
 <meta name="description" content="Mario Pezzella is a researcher in numerical analysis and applied mathematics. His work concerns geometric and structure-preserving numerical methods, with applications to dynamical systems, epidemic modelling, heritage science, combustion, approximation theory and hydrology.">
 <meta name="author" content="Mario Pezzella">
-<meta name="keywords" content="Mario Pezzella, numerical analysis, applied mathematics, geometric integration, structure-preserving methods, Modified Patankar, SPIDeC, production-destruction systems, integro-differential equations, epidemic models, EPITIME, cultural heritage, cadmium yellow degradation, Fredholm integral equations, rational collocation, Kalman filter, hydrology, finite-time blow-up, Frank-Kamenetskii equation, operator splitting, nonstandard finite differences, University of Naples Federico II, CNR IAC">
+<meta name="keywords" content="Mario Pezzella, numerical analysis, applied mathematics, geometric integration, structure-preserving methods, Modified Patankar, SPIDeC, production-destruction systems, integro-differential equations, epidemic models, EPITIME, cultural heritage, cadmium yellow degradation, porous materials, capillary absorption, salt crystallization, Fredholm integral equations, rational collocation, Kalman filter, hydrology, finite-time blow-up, Frank-Kamenetskii equation, operator splitting, nonstandard finite differences, University of Naples Federico II, CNR IAC">
 <link rel="canonical" href="https://mariopezzella.github.io/">
 
 <!-- Open Graph / social sharing -->
@@ -51,7 +51,7 @@
   "knowsAbout": [
     "Numerical Analysis", "Geometric integration", "Structure-preserving numerical methods",
     "Production–destruction systems", "Integro-differential equations", "Epidemic models",
-    "Mathematics for cultural heritage", "Fredholm integral equations", "Approximation theory",
+    "Mathematics for cultural heritage", "Porous materials", "Salt crystallization", "Fredholm integral equations", "Approximation theory",
     "Optimal control", "Inverse problems", "Kalman filtering", "Hydrology",
     "Operator splitting", "Finite-time blow-up"
   ],
@@ -227,6 +227,7 @@ section[id]{scroll-margin-top:58px}
 .theme .key{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:15.5px;color:var(--ink)}
 .theme .key::before{content:"→ ";color:var(--accent)}
 .theme .ref{margin-top:auto;padding-top:14px;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink-3);letter-spacing:.02em}
+.theme:last-child:nth-child(odd){grid-column:1/-1}
 @media(max-width:720px){.themes{grid-template-columns:1fr}}
 .projects{margin-top:48px}
 
@@ -289,7 +290,7 @@ table.bib tr.hi td{color:var(--accent-deep);font-weight:600}
 .pubgroup{margin-bottom:44px}
 .pubgroup:last-child{margin-bottom:0}
 ol.pubs{list-style:none;margin:0;padding:0;counter-reset:pub}
-ol.pubs.cont{counter-reset:pub 13}
+ol.pubs.cont{counter-reset:pub 14}
 ol.pubs li{counter-increment:pub;position:relative;padding:18px 0 18px 46px;border-bottom:1px solid var(--line-soft)}
 ol.pubs li::before{content:"[" counter(pub) "]";position:absolute;left:0;top:20px;
   font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--accent-deep)}
@@ -489,19 +490,26 @@ footer{padding:48px 0 60px;background:var(--paper)}
       <div class="theme">
         <span class="n">iv</span>
         <h3>Mathematics for heritage science</h3>
-        <p>Mathematical modelling of cultural heritage materials includes the study of cadmium-yellow photo-oxidation, an alteration process documented in works such as Munch’s <em>The Scream</em> and Matisse’s <em>Le Bonheur de vivre</em>. The proposed model employs nonlocal operators to couple the polychromatic light spectrum with light penetration through the paint layer and is paired with high-order positivity-preserving numerical methods. Related studies address absorption in porous stones and salt crystallization.</p>
+        <p>Mathematical modelling of cultural heritage materials includes the study of cadmium-yellow photo-oxidation, an alteration process documented in works such as Munch’s <em>The Scream</em> and Matisse’s <em>Le Bonheur de vivre</em>. The proposed model employs nonlocal operators to couple the polychromatic light spectrum with light penetration through the paint layer and is paired with high-order positivity-preserving numerical methods.</p>
         <p class="key">Calibration against ESRF synchrotron data supports the early detection of pigment alteration, prior to visible colour changes, and long-term predictions over a thirty-year horizon for preventive conservation.</p>
-        <span class="ref">SIAM J. Appl. Math. 2025 · ESAIM: M2AN 2025 · AMC 2026</span>
+        <span class="ref">SIAM J. Appl. Math. 2025 · ESAIM: M2AN 2025 · preprint 2026</span>
       </div>
       <div class="theme">
         <span class="n">v</span>
+        <h3>Water absorption &amp; salt crystallization in porous materials</h3>
+        <p>Water percolating through stone and mortar drives the decay of historical buildings, and salts crystallize in the pores. Capillary absorption in marble, travertine, wackestone and mortars is described by a Richards-type model, calibrated on imbibition tests through a monotonicity-preserving reconstruction of the data and a multigrid particle swarm optimization. Salt crystallization is addressed by a multidimensional model, discretized by finite elements in space and an implicit–explicit (IMEX) scheme in time.</p>
+        <p class="key">The first model yields the absorption properties of natural stones and mortars. The second simulates imbibition–drying cycles on three-dimensional stone-like geometries, with a multi-parameter sensitivity analysis of its calibrated parameters.</p>
+        <span class="ref">AMC 2026 · Math. Comput. Simul. 2026</span>
+      </div>
+      <div class="theme">
+        <span class="n">vi</span>
         <h3>Approximation &amp; integral equations</h3>
         <p>This research develops rational approximation techniques for second-kind Fredholm integral equations. The Rational Discrete Collocation method combines rational interpolation in reproducing kernel Hilbert spaces with de la Vallée Poussin interpolation at Chebyshev nodes. Its stability, convergence and conditioning properties are investigated under mild assumptions on the integral kernel.</p>
         <p class="key">Numerical comparisons show that the method can outperform Nyström-type discretizations, including anti-Gauss and averaged Gauss variants, for kernels with singularities, discontinuities or highly oscillatory behaviour.</p>
         <span class="ref">Math. Comput. Simul. 2026 · preprint 2026</span>
       </div>
       <div class="theme">
-        <span class="n">vi</span>
+        <span class="n">vii</span>
         <h3>Hydrology &amp; data assimilation</h3>
         <p>This research investigates adaptive Kalman filtering for Generalized Shot Noise streamflow models, with particular attention to the estimation of process-noise covariance. The analysis establishes that the classical Sage–Husa update may exhibit drift and lacks a finite stationary point in the setting considered. A modified update is then derived to recover a self-consistent equilibrium. The study is motivated by streamflow prediction for the Camastra reservoir, whose storage capacity has been affected by sedimentation.</p>
         <p class="key">For 37 years of daily inflow data (1984–2020), and in the absence of matched rainfall observations, the reported Nash–Sutcliffe efficiency is 0.95, with a median relative error of approximately 1%.</p>
@@ -539,8 +547,8 @@ footer{padding:48px 0 60px;background:var(--paper)}
     </div>
 
     <div class="stats reveal">
-      <div class="stat"><span class="num" data-count="13">13</span><span class="lbl">journal articles</span></div>
-      <div class="stat"><span class="num" data-count="6">6</span><span class="lbl">preprints under review</span></div>
+      <div class="stat"><span class="num" data-count="14">14</span><span class="lbl">journal articles</span></div>
+      <div class="stat"><span class="num" data-count="5">5</span><span class="lbl">preprints under review</span></div>
       <div class="stat"><span class="num" data-count="3">3</span><span class="lbl">single-authored works</span></div>
       <div class="stat"><span class="num" data-count="31">31</span><span class="lbl">co-authors</span></div>
       <div class="stat"><span class="num" data-count="26">26</span><span class="lbl">talks · 3 invited</span></div>
@@ -550,7 +558,7 @@ footer{padding:48px 0 60px;background:var(--paper)}
     <div class="impact">
       <div class="reveal">
         <h3 class="sub">Output per year</h3>
-        <svg class="bars" viewBox="0 0 440 246" role="img" aria-label="Output per year. Journal articles: 2022, 2; 2023, 2; 2024, 1; 2025, 3; 2026, 5. Preprints: 6 in 2026.">
+        <svg class="bars" viewBox="0 0 440 246" role="img" aria-label="Output per year. Journal articles: 2022, 2; 2023, 2; 2024, 1; 2025, 3; 2026, 6. Preprints: 5 in 2026.">
           <g font-family="JetBrains Mono, monospace" font-size="11" fill="#666e80">
             <rect x="60" y="6" width="10" height="10" fill="#1a4f8b"/><text x="76" y="15" fill="#3d4659">Journal articles</text>
             <rect x="200" y="6" width="10" height="10" fill="#c6d5ea" stroke="#1a4f8b"/><text x="216" y="15" fill="#3d4659">Preprints</text>
@@ -572,11 +580,11 @@ footer{padding:48px 0 60px;background:var(--paper)}
             <rect x="140" y="160" width="42" height="30" fill="#1a4f8b"/>
             <rect x="210" y="175" width="42" height="15" fill="#1a4f8b"/>
             <rect x="280" y="145" width="42" height="45" fill="#1a4f8b"/>
-            <rect x="350" y="115" width="42" height="75" fill="#1a4f8b"/>
-            <rect x="350" y="25" width="42" height="90" fill="#c6d5ea" stroke="#1a4f8b" stroke-width="1"/>
+            <rect x="350" y="100" width="42" height="90" fill="#1a4f8b"/>
+            <rect x="350" y="25" width="42" height="75" fill="#c6d5ea" stroke="#1a4f8b" stroke-width="1"/>
             <g text-anchor="middle" fill="#3d4659">
               <text x="91" y="154">2</text><text x="161" y="154">2</text><text x="231" y="169">1</text>
-              <text x="301" y="139">3</text><text x="371" y="19">5 + 6</text>
+              <text x="301" y="139">3</text><text x="371" y="19">6 + 5</text>
               <text x="91" y="208">2022</text><text x="161" y="208">2023</text><text x="231" y="208">2024</text>
               <text x="301" y="208">2025</text><text x="371" y="208">2026</text>
             </g>
@@ -591,17 +599,19 @@ footer{padding:48px 0 60px;background:var(--paper)}
             <tr><th></th>
               <th><a href="https://www.scopus.com/authid/detail.uri?authorId=57224980601" target="_blank" rel="noopener">Scopus</a></th>
               <th><a href="https://www.webofscience.com/wos/author/record/AFO-2068-2022" target="_blank" rel="noopener">WoS</a></th>
-              <th><a href="https://scholar.google.com/citations?user=yE9ykq4AAAAJ" target="_blank" rel="noopener">Scholar</a></th></tr>
+              <th><a href="https://scholar.google.com/citations?user=yE9ykq4AAAAJ" target="_blank" rel="noopener">Scholar</a></th>
+              <th><a href="https://www.researchgate.net/profile/Mario-Pezzella-2" target="_blank" rel="noopener">RGate</a></th></tr>
           </thead>
           <tbody>
-            <tr><td>Documents</td><td>13</td><td>13</td><td>–</td></tr>
-            <tr><td>Citations</td><td>89</td><td>84</td><td>154</td></tr>
-            <tr><td>Citing documents</td><td>42</td><td>40</td><td>–</td></tr>
-            <tr class="hi"><td>h-index</td><td>7</td><td>7</td><td>8</td></tr>
-            <tr><td>i10-index</td><td>–</td><td>–</td><td>7</td></tr>
+            <tr><td>Documents</td><td>13</td><td>13</td><td>–</td><td>–</td></tr>
+            <tr><td>Citations</td><td>89</td><td>84</td><td>165</td><td>189</td></tr>
+            <tr><td>Citing documents</td><td>42</td><td>40</td><td>–</td><td>–</td></tr>
+            <tr class="hi"><td>h-index</td><td>7</td><td>7</td><td>8</td><td>7</td></tr>
+            <tr><td>i10-index</td><td>–</td><td>–</td><td>7</td><td>–</td></tr>
+            <tr><td>Research Interest</td><td>–</td><td>–</td><td>–</td><td>171.6</td></tr>
           </tbody>
         </table>
-        <p class="note">Data retrieved in December 2026.</p>
+        <p class="note">Data retrieved in December 2026. RGate: ResearchGate.</p>
       </div>
     </div>
 
@@ -632,8 +642,13 @@ footer{padding:48px 0 60px;background:var(--paper)}
     </div>
 
     <div class="pubgroup reveal">
-      <h3 class="sub">Journal Articles <span class="count">13</span></h3>
+      <h3 class="sub">Journal Articles <span class="count">14</span></h3>
       <ol class="pubs">
+        <li>
+          <span class="pt">A FEM based IMEX approach for the approximation of a nonlinear differential model for salts crystallization</span>
+          <span class="pa">A. Aimi, G. Bretti, G. Di Credico, F. Freddi, C. Guardasoni, <span class="me">M. Pezzella</span></span>
+          <span class="pv">Mathematics and Computers in Simulation · 254:1236–1255 · 2026 · <a href="https://doi.org/10.1016/j.matcom.2026.12.010" target="_blank" rel="noopener">doi:10.1016/j.matcom.2026.12.010</a></span>
+        </li>
         <li>
           <span class="pt">Data-informed mathematical characterization of absorption properties in artificial and natural porous materials</span>
           <span class="pa">E. C. Braun, G. Bretti, M. Di Fazio, L. Medeghini, <span class="me">M. Pezzella</span></span>
@@ -703,13 +718,8 @@ footer{padding:48px 0 60px;background:var(--paper)}
     </div>
 
     <div class="pubgroup reveal">
-      <h3 class="sub">Preprints <span class="count">6</span></h3>
+      <h3 class="sub">Preprints <span class="count">5</span></h3>
       <ol class="pubs cont">
-        <li>
-          <span class="pt">A FEM based IMEX approach for the approximation of a nonlinear differential model for salts crystallization <span class="tag pre">preprint</span></span>
-          <span class="pa">A. Aimi, G. Bretti, G. Di Credico, F. Freddi, C. Guardasoni, <span class="me">M. Pezzella</span></span>
-          <span class="pv">arXiv · 2026 · <a href="https://doi.org/10.48550/arXiv.2602.16303" target="_blank" rel="noopener">doi:10.48550/arXiv.2602.16303</a></span>
-        </li>
         <li>
           <span class="pt">Early detection and long-term prediction of pigment degradation in paintings through data-informed mathematical modelling <span class="tag pre">submitted</span></span>
           <span class="pa">S. Mattana, <span class="me">M. Pezzella</span>, F. Rosi, M. Cotte, A. Romani, C. Miliani, R. Natalini, L. Monico</span>
@@ -805,7 +815,7 @@ footer{padding:48px 0 60px;background:var(--paper)}
       </ul>
     </div>
 
-    <p class="more">Posters (8, including the Gordon Research Conference on Scientific Methods in Cultural Heritage Research, 2026, and <em>EPITIME – EPidemic Integral models TIMe-profile Explorer</em> at the DESTINY workshop on Stochastic Numerical Modelling for Sustainable Innovation, Salerno, December 2026) and the 32 conferences and workshops attended are listed in the <a href="cv.pdf">full CV</a>.</p>
+    <p class="more">Posters (8, including the Gordon Research Conference on Scientific Methods in Cultural Heritage Research, 2026, and <em>EPITIME – EPidemic Integral models TIMe-profile Explorer</em> at the DESTINY workshop on Stochastic Numerical Modelling for Sustainable Innovation, Salerno, December 2026, <a href="https://doi.org/10.13140/RG.2.2.26100.59526" target="_blank" rel="noopener">doi:10.13140/RG.2.2.26100.59526</a>) and the 32 conferences and workshops attended are listed in the <a href="cv.pdf">full CV</a>.</p>
   </div>
 </section>
 
@@ -1033,7 +1043,7 @@ footer{padding:48px 0 60px;background:var(--paper)}
     mbe:'Renewal equation models — MBE 2023',
     jcd:'Non-standard scheme — JCD 2022',
     axi:'Positive approximation — Axioms 2022',
-    salts:'FEM–IMEX salts crystallization — preprint',
+    salts:'FEM–IMEX salts crystallization — MATCOM 2026',
     pig:'Early detection of pigment degradation — preprint',
     dvp:'De la Vallée Poussin approximation — preprint',
     kal:'Adaptive Kalman filtering — preprint',
